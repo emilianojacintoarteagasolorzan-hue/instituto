@@ -1,0 +1,226 @@
+
+openapi: 3.0.3
+
+info:
+  title: API REST - Instituto
+  description: API para gestionar estudiantes y matriculas utilizando Laravel.
+  version: 1.0.0
+
+servers:
+  - url: http://127.0.0.1:8000/api
+    description: Servidor local Laravel
+
+tags:
+  - name: Estudiantes
+    description: Operaciones CRUD de estudiantes
+  - name: Matriculas
+    description: Operaciones CRUD de matriculas
+
+paths:
+
+  /estudiantes:
+    get:
+      tags:
+        - Estudiantes
+      summary: Listar todos los estudiantes
+      responses:
+        '200':
+          description: Lista de estudiantes
+
+    post:
+      tags:
+        - Estudiantes
+      summary: Registrar un estudiante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Estudiante'
+      responses:
+        '201':
+          description: Estudiante creado
+        '422':
+          description: Error de validacion
+
+  /estudiantes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags:
+        - Estudiantes
+      summary: Consultar un estudiante
+      responses:
+        '200':
+          description: Estudiante encontrado
+        '404':
+          description: Estudiante no encontrado
+
+    put:
+      tags:
+        - Estudiantes
+      summary: Actualizar un estudiante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EstudianteActualizacion'
+      responses:
+        '200':
+          description: Estudiante actualizado
+        '404':
+          description: Estudiante no encontrado
+        '422':
+          description: Error de validacion
+
+    delete:
+      tags:
+        - Estudiantes
+      summary: Eliminar un estudiante
+      responses:
+        '200':
+          description: Estudiante eliminado
+        '404':
+          description: Estudiante no encontrado
+
+  /matriculas:
+    get:
+      tags:
+        - Matriculas
+      summary: Listar todas las matriculas
+      responses:
+        '200':
+          description: Lista de matriculas con sus estudiantes
+
+    post:
+      tags:
+        - Matriculas
+      summary: Registrar una matricula
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Matricula'
+      responses:
+        '201':
+          description: Matricula creada
+        '422':
+          description: Error de validacion
+
+  /matriculas/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags:
+        - Matriculas
+      summary: Consultar una matricula
+      responses:
+        '200':
+          description: Matricula encontrada
+        '404':
+          description: Matricula no encontrada
+
+    put:
+      tags:
+        - Matriculas
+      summary: Actualizar una matricula
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatriculaActualizacion'
+      responses:
+        '200':
+          description: Matricula actualizada
+        '404':
+          description: Matricula no encontrada
+        '422':
+          description: Error de validacion
+
+    delete:
+      tags:
+        - Matriculas
+      summary: Eliminar una matricula
+      responses:
+        '200':
+          description: Matricula eliminada
+        '404':
+          description: Matricula no encontrada
+
+components:
+  schemas:
+
+    Estudiante:
+      type: object
+      required:
+        - nombre
+        - apellido
+        - correo
+      properties:
+        nombre:
+          type: string
+          example: Emiliano
+        apellido:
+          type: string
+          example: Arteaga Solorzano
+        correo:
+          type: string
+          format: email
+          example: emiliano@gmail.com
+
+    EstudianteActualizacion:
+      type: object
+      properties:
+        nombre:
+          type: string
+          example: Emiliano
+        apellido:
+          type: string
+          example: Arteaga Solorzano
+        correo:
+          type: string
+          format: email
+          example: emiliano@gmail.com
+
+    Matricula:
+      type: object
+      required:
+        - estudiante_id
+        - curso
+        - fecha_matricula
+      properties:
+        estudiante_id:
+          type: integer
+          example: 1
+        curso:
+          type: string
+          example: Programacion Web
+        fecha_matricula:
+          type: string
+          format: date
+          example: '2026-12-09'
+
+    MatriculaActualizacion:
+      type: object
+      properties:
+        estudiante_id:
+          type: integer
+          example: 1
+        curso:
+          type: string
+          example: Programacion Web
+        fecha_matricula:
+          type: string
+          format: date
+          example: '2026-12-09'
